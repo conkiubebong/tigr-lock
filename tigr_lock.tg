@@ -1,0 +1,49 @@
+"""Cross-platform advisory file locks backed by Tigr's native `lock` module."""
+
+import lock
+
+
+class FileLock:
+    """An owned lock-file handle; callers must close it deterministically."""
+
+    handle: int
+    held: bool
+
+    def __init__(self) -> None:
+        self.handle = -1
+        self.held = False
+
+
+def open_lock(path: str) -> FileLock:
+    """Open or create a lock file. A negative native handle means open failed."""
+    result: FileLock = FileLock()
+    result.handle = lock.open(path)
+    return result
+
+
+def acquire(result: FileLock, exclusive: bool = True, wait: bool = False) -> bool:
+    """Acquire a shared or exclusive lock, optionally waiting for another process."""
+    if result.handle < 0 or result.held:
+        return False
+    result.held = lock.acquire(result.handle, exclusive, wait)
+    return result.held
+
+
+def release(result: FileLock) -> bool:
+    """Release a held lock without closing its file handle."""
+    if result.handle < 0 or not result.held:
+        return False
+    result.held = not lock.release(result.handle)
+    return not result.held
+
+
+def close(result: FileLock) -> bool:
+    """Release, close and invalidate the owned handle."""
+    if result.handle < 0:
+        return False
+    if result.held and not release(result):
+        return False
+    ok: bool = lock.close(result.handle)
+    if ok:
+        result.handle = -1
+    return ok
