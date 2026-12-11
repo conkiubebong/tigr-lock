@@ -1,53 +1,62 @@
 # tigr-lock
 
-Pure Tigr advisory file locks with one cross-platform API. Windows uses
-`LockFileEx`; Linux uses `flock`. The compiler selects the native runtime while
-the application keeps the same `.tg` source.
+Cross-platform advisory file locking for Tigr. Prevents multiple processes from running simultaneously using LockFileEx on Windows and flock on Linux.
 
-## Capabilities
+## Install
 
-Install `tigr-lock` with `daomai install tigr-lock` and import `tigr_lock`. The only dependency is Tigr's built-in `lock` module. The release declares Windows x64 and Linux x64.
-
-| Task | Public API | Source |
-| --- | --- | --- |
-| Open an advisory file lock and acquire shared or exclusive access | `FileLock`, `open_lock`, `acquire` | `tigr_lock.tg` |
-| Try acquisition immediately or wait for the lock | `acquire` with `wait=False` or `wait=True` | `tigr_lock.tg` |
-| Unlock without closing, or unlock and close the handle | `release`, `close` | `tigr_lock.tg` |
-
-Build a native executable. The backend uses Windows `LockFileEx` or Linux `flock`. The lock file stays on disk after close.
-
-## Install and example
-
-Install into your project with `daomai install tigr-lock`. Save this example as
-`app.tg`, then use `daomai build app.tg --release -o app` and run `./app`.
-On Windows, use `app.exe` for the output and executable.
-
-```tigr
-from tigr_lock import open_lock, acquire, release, close
-
-guard = open_lock("state.lock")
-if acquire(guard, True, False):
-    # update a user-owned local file
-    release(guard)
-close(guard)
+```
+daomai install tigr-lock
 ```
 
-The probe requires a native `daomai build`; the interpreter cannot execute
-native file-lock intrinsics yet.
-## API reference
+## Quick start
 
-The `tigr-lock` distribution exposes `tigr_lock.tg` as `tigr_lock`. It uses the compiler's built-in `lock` module and requires no separately installed module. Import individual symbols with `from tigr_lock import <name>`.
+```tigr
+import tigr_lock
 
-| API | Behavior |
-| --- | --- |
-| `FileLock` | Owns the native `handle` and tracks whether it is `held`. Use `close` to release the resource. |
-| `open_lock(path: str) -> FileLock` | Open or create the lock file. A negative handle means the open failed. |
-| `acquire(result: FileLock, exclusive: bool = True, wait: bool = False) -> bool` | Request an exclusive or shared lock. With `wait=False` it returns immediately if the lock is unavailable. Returns false for an invalid handle or a lock already held by this object. |
-| `release(result: FileLock) -> bool` | Unlock a held lock and keep its file handle open. Returns false if not held or if the native unlock fails. |
-| `close(result: FileLock) -> bool` | Unlock if necessary, close the file handle and mark it invalid on success. Returns false on failure or an invalid handle. The lock file stays on disk. |
+# Open or create a lock file
+fl = tigr_lock.open_lock("/tmp/myapp.lock")
+if fl.handle < 0:
+    print("could not open lock file")
+    exit(1)
 
+# Acquire an exclusive lock (non-blocking)
+if not tigr_lock.acquire(fl, exclusive=True, wait=False):
+    print("another process is running")
+    exit(1)
 
-## Module map
+# ... do protected work ...
 
-See [MODULE_MAP.md](MODULE_MAP.md) for source ownership, public API signatures and import/dependency edges.
+# Release the lock without closing
+tigr_lock.release(fl)
 
+# Or close (releases and closes)
+tigr_lock.close(fl)
+```
+
+## API
+
+### `open_lock(path: str) -> FileLock`
+Open or create a lock file. A negative `handle` on the returned `FileLock` means open failed.
+
+### `acquire(result: FileLock, exclusive: bool = True, wait: bool = False) -> bool`
+Acquire a shared or exclusive lock. Set `wait=True` to block until the lock is available. Returns False when the handle is invalid or the lock is already held.
+
+### `release(result: FileLock) -> bool`
+Release a held lock without closing the file handle.
+
+### `close(result: FileLock) -> bool`
+Release, close and invalidate the owned handle.
+
+### `FileLock`
+An owned lock-file handle. Fields: `handle: int`, `held: bool`.
+
+## Platform support
+
+| Platform | Status |
+|----------|--------|
+| Windows x64 | ✅ |
+| Linux x64 | ✅ |
+| Android ARM64 | ❌ |
+
+## License
+MIT or Apache-2.0 — see LICENSE files.
