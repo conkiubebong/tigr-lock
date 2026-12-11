@@ -4,6 +4,20 @@ Pure Tigr advisory file locks with one cross-platform API. Windows uses
 `LockFileEx`; Linux uses `flock`. The compiler selects the native runtime while
 the application keeps the same `.tg` source.
 
+## Capabilities
+
+Install `tigr-lock` with `daomai install tigr-lock` and import `tigr_lock`. The only dependency is Tigr's built-in `lock` module. The release declares Windows x64 and Linux x64.
+
+| Task | Public API | Source |
+| --- | --- | --- |
+| Open an advisory file lock and acquire shared or exclusive access | `FileLock`, `open_lock`, `acquire` | `tigr_lock.tg` |
+| Try acquisition immediately or wait for the lock | `acquire` with `wait=False` or `wait=True` | `tigr_lock.tg` |
+| Unlock without closing, or unlock and close the handle | `release`, `close` | `tigr_lock.tg` |
+
+Build a native executable. The backend uses Windows `LockFileEx` or Linux `flock`. The lock file stays on disk after close.
+
+## Install and example
+
 Install into your project with `daomai install tigr-lock`. Save this example as
 `app.tg`, then use `daomai build app.tg --release -o app` and run `./app`.
 On Windows, use `app.exe` for the output and executable.
