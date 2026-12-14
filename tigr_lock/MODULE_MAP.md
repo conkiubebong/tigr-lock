@@ -6,13 +6,13 @@ Install `tigr-lock` with `daomai install tigr-lock` and import `tigr_lock`. The 
 
 | Task | Public API | Source |
 | --- | --- | --- |
-| Open an advisory file lock and acquire shared or exclusive access | `FileLock`, `open_lock`, `acquire` | `tigr_lock.tg` |
-| Try acquisition immediately or wait for the lock | `acquire` with `wait=False` or `wait=True` | `tigr_lock.tg` |
-| Unlock without closing, or unlock and close the handle | `release`, `close` | `tigr_lock.tg` |
+| Open an advisory file lock and acquire shared or exclusive access | `FileLock`, `open_lock`, `acquire` | `__init__.tg` |
+| Try acquisition immediately or wait for the lock | `acquire` with `wait=False` or `wait=True` | `__init__.tg` |
+| Unlock without closing, or unlock and close the handle | `release`, `close` | `__init__.tg` |
 
 Build a native executable. The backend uses Windows `LockFileEx` or Linux `flock`. The lock file stays on disk after close.
 
-See the [consumer example](README.md#install-and-example).
+See the [usage examples](docs/usage.md).
 
 Generated from the current .tg source tree for **tigr-lock**.
 
@@ -20,15 +20,15 @@ Generated from the current .tg source tree for **tigr-lock**.
 
 ## Source ownership
 
-- `tigr_lock.tg`
+- `__init__.tg`
 
 ## Public API
 
-- `tigr_lock.tg` — `acquire(result: FileLock, exclusive: bool = True, wait: bool = False)`
-- `tigr_lock.tg` — `close(result: FileLock)`
-- `tigr_lock.tg` — `open_lock(path: str)`
-- `tigr_lock.tg` — `release(result: FileLock)`
+- `__init__.tg`: `acquire(result: FileLock, exclusive: bool = True, wait: bool = False)`
+- `__init__.tg`: `close(result: FileLock)`
+- `__init__.tg`: `open_lock(path: str)`
+- `__init__.tg`: `release(result: FileLock)`
 
 ## Dependencies
 
-- `tigr_lock.tg` → `lock`
+- `__init__.tg` -> `lock`
