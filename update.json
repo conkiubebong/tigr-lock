@@ -1,6 +1,10 @@
 {
   "name": "tigr_lock",
   "description": "Cross-platform advisory file locks implemented in pure Tigr.",
+  "summary": "Cross-platform advisory file locks between processes using LockFileEx on Windows and flock on Linux.",
+  "domain": "concurrency-utils",
+  "use_when": "Serialize processes or enforce a single running instance with a lock file; it does not lock threads.",
+  "keywords": ["file lock", "flock", "lockfileex", "mutex", "single instance", "advisory lock", "inter-process"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.1": {
