@@ -2,7 +2,7 @@
 
 ## Capabilities
 
-Install `tigr-lock` with `daomai install tigr-lock` and import `tigr_lock`. The only dependency is Tigr's built-in `lock` module. The release declares Windows x64 and Linux x64.
+Install `tigr_lock` with `daomai install tigr_lock` and import `tigr_lock`. The only dependency is Tigr's built-in `lock` module. The release declares Windows x64 and Linux x64.
 
 | Task | Public API | Source |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Build a native executable. The backend uses Windows `LockFileEx` or Linux `flock
 
 See the [usage examples](docs/usage.md).
 
-Generated from the current .tg source tree for **tigr-lock**.
+Generated from the current .tg source tree for **tigr_lock**.
 
 - Distribution/import identifiers: `tigr_lock`
 

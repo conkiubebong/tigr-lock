@@ -1,11 +1,11 @@
-# tigr-lock
+# tigr_lock
 
 File locks between processes for Tigr, built on the native `lock` module: `LockFileEx` on Windows and `flock` on Linux. Declared targets: Windows x64 and Linux x64.
 
 ## Install
 
 ```
-daomai install tigr-lock
+daomai install tigr_lock
 ```
 
 ## Example

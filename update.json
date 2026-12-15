@@ -1,8 +1,13 @@
 {
-  "name": "tigr-lock",
+  "name": "tigr_lock",
   "description": "Cross-platform advisory file locks implemented in pure Tigr.",
-  "imports": ["tigr_lock"],
-  "verified_targets": ["windows-x64", "linux-x64"],
+  "imports": [
+    "tigr_lock"
+  ],
+  "verified_targets": [
+    "windows-x64",
+    "linux-x64"
+  ],
   "latest": "v0.1.1",
   "versions": {
     "v0.1.1": {
