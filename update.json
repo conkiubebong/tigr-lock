@@ -4,8 +4,16 @@
   "summary": "Cross-platform advisory file locks between processes using LockFileEx on Windows and flock on Linux.",
   "domain": "concurrency-utils",
   "use_when": "Serialize processes or enforce a single running instance with a lock file; it does not lock threads.",
-  "keywords": ["file lock", "flock", "lockfileex", "mutex", "single instance", "advisory lock", "inter-process"],
-  "latest": "v0.2.0",
+  "keywords": [
+    "file lock",
+    "flock",
+    "lockfileex",
+    "mutex",
+    "single instance",
+    "advisory lock",
+    "inter-process"
+  ],
+  "latest": "v0.2.1",
   "versions": {
     "v0.1.1": {
       "url": "https://github.com/conkiubebong/tigr-lock/releases/download/v0.1.1/tigr-lock-v0.1.1.zip",
@@ -15,6 +23,12 @@
     },
     "v0.2.0": {
       "url": "https://github.com/conkiubebong/tigr_lock/releases/download/v0.2.0/tigr_lock-v0.2.0.zip",
+      "sha256": "3e8038d610ab0956bdbf5954322f8ff96976f2fb9aab6e1abe8fd60a022f394f",
+      "date": "2026-12-15",
+      "dependencies": {}
+    },
+    "v0.2.1": {
+      "url": "https://github.com/conkiubebong/tigr_lock/releases/download/v0.2.1/tigr_lock-v0.2.1.zip",
       "sha256": "3e8038d610ab0956bdbf5954322f8ff96976f2fb9aab6e1abe8fd60a022f394f",
       "date": "2026-12-15",
       "dependencies": {}
